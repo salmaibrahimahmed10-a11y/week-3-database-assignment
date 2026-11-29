@@ -1,28 +1,24 @@
-USE sales
-USE sales;
 
--- Question 1: Retrieve Payment Information
-SELECT checkNumber, paymentDate, amount
-FROM payments;
+-- Week 3 Database Assignment
 
--- Question 2: Find Orders in Process
-SELECT orderDate, requiredDate, status
-FROM orders
-WHERE status = 'In Process'
-ORDER BY orderDate DESC;
+-- Question 1: Create student table
+CREATE TABLE student (
+    id INT PRIMARY KEY,
+    fullName VARCHAR(100),
+    age INT
+);
 
--- Question 3: Find Sales Representatives
-SELECT firstName, lastName, email
-FROM employees
-WHERE jobTitle = 'Sales Rep'
-ORDER BY employeeNumber DESC;
+-- Question 2: Insert at least 3 records
+INSERT INTO student (id, fullName, age)
+VALUES
+(1, 'Salma Ibrahim', 22),
+(2, 'Amina Ahmed', 19),
+(3, 'Fatima Ali', 21);
 
--- Question 4: Retrieve Office Information
-SELECT *
-FROM offices;
+-- Question 3: Update age of student with ID 2
+UPDATE student
+SET age = 20
+WHERE id = 2;
 
--- Question 5: Retrieve the Five Cheapest Products
-SELECT productName, quantityInStock
-FROM products
-ORDER BY buyPrice ASC
-LIMIT 5;
+-- Check results
+SELECT * FROM student;
